@@ -21,7 +21,8 @@
     "rootDir": "./src",
     "types": [
       "node",
-      "jest"
+      "jest",
+      "multer"
     ],
     "tsBuildInfoFile": "./dist/tsconfig.tsbuildinfo"
   },
