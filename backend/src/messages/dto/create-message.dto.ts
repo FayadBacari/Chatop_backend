@@ -8,8 +8,8 @@ import {
 
 // Données reçues pour envoyer un message
 export class CreateMessageDTO {
-  @IsInt({ message: 'rental_id doit être un nombre entier' })
   @IsPositive({ message: 'rental_id doit être positif' })
+  @IsInt({ message: 'rental_id doit être un nombre entier' })
   rental_id!: number;
 
   // Envoyé par le front, mais l'auteur est toujours lu dans le token

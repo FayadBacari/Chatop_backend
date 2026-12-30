@@ -12,23 +12,23 @@ import {
 // Pour une modification, tous les champs sont facultatifs
 export class UpdateRentalDTO {
   @IsOptional()
+  @MaxLength(255, { message: 'Le nom est trop long' })
   @IsString({ message: 'Le nom doit être un texte' })
   @IsNotEmpty({ message: 'Le nom est obligatoire' })
-  @MaxLength(255, { message: 'Le nom est trop long' })
   name?: string;
 
   @IsOptional()
   @Type(() => Number)
-  @IsNumber({}, { message: 'La surface doit être un nombre' })
-  @Min(1, { message: 'La surface doit être positive' })
   @Max(99999999, { message: 'La surface est trop grande' })
+  @Min(1, { message: 'La surface doit être positive' })
+  @IsNumber({}, { message: 'La surface doit être un nombre' })
   surface?: number;
 
   @IsOptional()
   @Type(() => Number)
-  @IsNumber({}, { message: 'Le prix doit être un nombre' })
-  @Min(1, { message: 'Le prix doit être positif' })
   @Max(99999999, { message: 'Le prix est trop grand' })
+  @Min(1, { message: 'Le prix doit être positif' })
+  @IsNumber({}, { message: 'Le prix doit être un nombre' })
   price?: number;
 
   @IsOptional()
