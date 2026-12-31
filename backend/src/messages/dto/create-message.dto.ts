@@ -1,4 +1,5 @@
 import {
+  IsByteLength,
   IsInt,
   IsNotEmpty,
   IsOptional,
@@ -17,6 +18,8 @@ export class CreateMessageDTO {
   @IsInt({ message: 'user_id doit être un nombre entier' })
   user_id?: number;
 
+  // Une colonne TEXT de MySQL est limitée à 65 535 octets
+  @IsByteLength(0, 65535, { message: 'Le message est trop long' })
   @IsString({ message: 'Le message doit être un texte' })
   @IsNotEmpty({ message: 'Le message est obligatoire' })
   message!: string;

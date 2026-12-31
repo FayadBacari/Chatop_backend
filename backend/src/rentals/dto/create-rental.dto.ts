@@ -1,5 +1,6 @@
 import { Type } from 'class-transformer';
 import {
+  IsByteLength,
   IsNotEmpty,
   IsNumber,
   IsString,
@@ -28,6 +29,8 @@ export class CreateRentalDTO {
   @IsNumber({}, { message: 'Le prix doit être un nombre' })
   price!: number;
 
+  // Une colonne TEXT de MySQL est limitée à 65 535 octets
+  @IsByteLength(0, 65535, { message: 'La description est trop longue' })
   @IsString({ message: 'La description doit être un texte' })
   @IsNotEmpty({ message: 'La description est obligatoire' })
   description!: string;

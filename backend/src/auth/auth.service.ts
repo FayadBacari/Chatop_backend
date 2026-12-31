@@ -8,6 +8,8 @@ import * as bcrypt from 'bcrypt';
 import { PrismaService } from '../prisma/prisma.service';
 import { LoginDTO } from './dto/login.dto';
 import { RegisterDTO } from './dto/register.dto';
+import { TokenDTO } from './dto/token.dto';
+import { UserDTO } from '../users/dto/user.dto';
 
 @Injectable()
 export class AuthService {
@@ -45,7 +47,7 @@ export class AuthService {
     return this.createToken(user.id, user.email);
   }
 
-  async getMe(id: number) {
+  async getMe(id: number): Promise<UserDTO> {
     // On ne sélectionne pas le mot de passe
     const user = await this.prisma.uSERS.findUnique({
       where: { id },
@@ -64,7 +66,7 @@ export class AuthService {
     return user;
   }
 
-  private createToken(id: number, email: string) {
+  private createToken(id: number, email: string): TokenDTO {
     return { token: this.jwt.sign({ sub: id, email }) };
   }
 }

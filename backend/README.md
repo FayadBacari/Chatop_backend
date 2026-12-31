@@ -1,98 +1,117 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# ChâTop - Back-end
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+API REST du portail de location saisonnière ChâTop, réalisée avec NestJS 11, Prisma et MySQL.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## Prérequis
 
-## Description
+- Node.js 22 LTS ou supérieur
+- MySQL 8.0+ (ou MariaDB 10.5+)
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## Installation
 
-## Project setup
+Toutes les commandes se lancent depuis le dossier `backend/`.
+
+### 1. Installer les dépendances
 
 ```bash
-$ npm install
+npm install
 ```
 
-## Compile and run the project
+### 2. Créer la base de données
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+mysql -u root -p < ../ressources/sql/schema.sql
 ```
 
-## Run tests
+Le script crée la base `chatop_db` et les tables `USERS`, `RENTALS` et `MESSAGES`.
+
+### 3. Configurer les variables d'environnement
+
+Créer un fichier `backend/.env` (il n'est pas versionné) :
+
+```env
+DATABASE_URL="mysql://UTILISATEUR:MOT_DE_PASSE@localhost:3306/chatop_db"
+JWT_SECRET="une-longue-chaine-aleatoire"
+```
+
+| Variable | Obligatoire | Rôle | Valeur par défaut |
+|---|---|---|---|
+| `DATABASE_URL` | oui | Connexion à MySQL | |
+| `JWT_SECRET` | oui | Signature des tokens | |
+| `PORT` | non | Port de l'API | `3001` |
+| `APP_URL` | non | Début de l'adresse des photos enregistrées | `http://localhost:3001` |
+
+Si vous changez `PORT`, adaptez aussi `APP_URL`.
+
+### 4. Générer le client Prisma
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+npx prisma generate
 ```
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+## Lancement
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+npm run start:dev
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+Pour la production :
 
-## Resources
+```bash
+npm run build
+```
 
-Check out a few resources that may come in handy when working with NestJS:
+```bash
+npm run start:prod
+```
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+L'API écoute sur http://localhost:3001. Arrêtez Mockoon avant, car il utilise le même port.
 
-## Support
+Le front-end se lance depuis `frontend/` avec `npm install` puis `npm run dev`. Seule son adresse, `http://localhost:5173`, est autorisée par CORS.
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+## Documentation Swagger
 
-## Stay in touch
+- Interface : http://localhost:3001/api/docs
+- Fichier OpenAPI : http://localhost:3001/api/docs-json
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+Pour essayer une route protégée : appeler `POST /api/auth/register` ou `POST /api/auth/login`, copier le token reçu, cliquer sur **Authorize** et le coller.
 
-## License
+## Routes
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+| Méthode | Route | Accès | Rôle |
+|---|---|---|---|
+| POST | `/api/auth/register` | public | Créer un compte, renvoie un token |
+| POST | `/api/auth/login` | public | Se connecter, renvoie un token |
+| GET | `/api/auth/me` | token | Utilisateur connecté |
+| GET | `/api/rentals` | token | Liste des locations |
+| GET | `/api/rentals/:id` | token | Détail d'une location |
+| POST | `/api/rentals` | token | Créer une location (`multipart/form-data`) |
+| PUT | `/api/rentals/:id` | token, propriétaire | Modifier une location (`multipart/form-data`) |
+| GET | `/api/user/:id` | token | Un utilisateur |
+| POST | `/api/messages` | token | Envoyer un message au sujet d'une location |
+
+## Architecture
+
+```
+src/
+├── auth/       # inscription, connexion, JWT, garde globale
+├── rentals/    # locations et envoi des photos
+├── users/      # consultation d'un utilisateur
+├── messages/   # envoi de messages
+├── prisma/     # accès à la base de données
+├── common/     # filtre d'erreurs et réponses partagées
+└── main.ts     # configuration de l'application et Swagger
+```
+
+Chaque module suit le même découpage : le contrôleur reçoit la requête, le service applique les règles et interroge la base avec Prisma, les DTO décrivent et valident les données.
+
+## Sécurité et règles
+
+- Toutes les routes exigent un token, sauf celles marquées `@Public()`. La documentation Swagger est publique.
+- Les tokens expirent au bout de 30 jours.
+- Les mots de passe sont chiffrés avec bcrypt et jamais renvoyés.
+- Les champs non prévus par un DTO sont ignorés.
+- Seul le propriétaire d'une location peut la modifier.
+- L'auteur d'un message est lu dans le token, pas dans le corps de la requête.
+- Photos : JPEG, PNG, WebP ou GIF, 5 Mo maximum. Elles sont enregistrées dans `uploads/` et servies sous `/uploads/`, sans token.
+- Les erreurs HTTP sont renvoyées sous la forme `{ "message": "..." }`.
