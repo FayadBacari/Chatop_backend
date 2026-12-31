@@ -7,7 +7,7 @@ export class UsersService {
   constructor(private readonly prisma: PrismaService) {}
 
   async findOne(id: number): Promise<UserDTO> {
-    // On ne sélectionne pas le mot de passe
+    // On prend pas le mot de passe
     const user = await this.prisma.uSERS.findUnique({
       where: { id },
       select: {

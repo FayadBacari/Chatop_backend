@@ -4,7 +4,7 @@ import { randomUUID } from 'crypto';
 import { mkdir, writeFile } from 'fs/promises';
 import { join } from 'path';
 
-// Types d'images acceptés et extension du fichier enregistré
+// Les types d'images qu'on accepte, avec l'extension du fichier
 const EXTENSIONS: Record<string, string> = {
   'image/jpeg': '.jpg',
   'image/png': '.png',
@@ -26,7 +26,7 @@ export const pictureOptions: MulterOptions = {
   },
 };
 
-// Enregistre l'image dans le dossier uploads et renvoie son adresse
+// On enregistre l'image dans uploads et on retourne son lien
 export async function savePicture(file: Express.Multer.File) {
   const fileName = randomUUID() + EXTENSIONS[file.mimetype];
   await mkdir('uploads', { recursive: true });

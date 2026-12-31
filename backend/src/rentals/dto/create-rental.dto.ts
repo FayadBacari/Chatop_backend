@@ -9,14 +9,14 @@ import {
   Min,
 } from 'class-validator';
 
-// Données reçues pour créer une location (la photo est envoyée à part)
+// Ce qu'on reçoit pour créer une location (la photo est à part)
 export class CreateRentalDTO {
   @MaxLength(255, { message: 'Le nom est trop long' })
   @IsString({ message: 'Le nom doit être un texte' })
   @IsNotEmpty({ message: 'Le nom est obligatoire' })
   name!: string;
 
-  // Le formulaire envoie du texte : on le convertit en nombre
+  // Le formulaire envoie du texte donc on le transforme en nombre
   @Type(() => Number)
   @Max(99999999, { message: 'La surface est trop grande' })
   @Min(1, { message: 'La surface doit être positive' })
@@ -29,7 +29,7 @@ export class CreateRentalDTO {
   @IsNumber({}, { message: 'Le prix doit être un nombre' })
   price!: number;
 
-  // Une colonne TEXT de MySQL est limitée à 65 535 octets
+  // Le type TEXT de MySQL prend pas plus de 65535 octets
   @IsByteLength(0, 65535, { message: 'La description est trop longue' })
   @IsString({ message: 'La description doit être un texte' })
   @IsNotEmpty({ message: 'La description est obligatoire' })

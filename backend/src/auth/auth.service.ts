@@ -26,7 +26,7 @@ export class AuthService {
       throw new BadRequestException('Email already exists');
     }
 
-    // Le mot de passe est chiffré avant d'être enregistré
+    // On crypte le mot de passe avant de l'enregistrer
     const password = await bcrypt.hash(data.password, 10);
 
     const user = await this.prisma.uSERS.create({
@@ -48,7 +48,7 @@ export class AuthService {
   }
 
   async getMe(id: number): Promise<UserDTO> {
-    // On ne sélectionne pas le mot de passe
+    // On prend pas le mot de passe
     const user = await this.prisma.uSERS.findUnique({
       where: { id },
       select: {

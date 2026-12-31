@@ -1,4 +1,4 @@
-// Réponse de l'inscription et de la connexion
+// Ce qu'on retourne après l'inscription et la connexion
 export class TokenDTO {
   token!: string;
 }

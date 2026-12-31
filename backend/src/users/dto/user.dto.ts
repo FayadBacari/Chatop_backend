@@ -1,4 +1,4 @@
-// Données renvoyées pour un utilisateur (jamais le mot de passe)
+// Ce qu'on retourne pour un utilisateur (jamais le mot de passe)
 export class UserDTO {
   id!: number;
   name!: string;

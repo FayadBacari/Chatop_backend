@@ -10,7 +10,7 @@ import {
   Min,
 } from 'class-validator';
 
-// Pour une modification, tous les champs sont facultatifs
+// Pour modifier, aucun champ est obligatoire
 export class UpdateRentalDTO {
   @IsOptional()
   @MaxLength(255, { message: 'Le nom est trop long' })
@@ -33,7 +33,7 @@ export class UpdateRentalDTO {
   price?: number;
 
   @IsOptional()
-  // Une colonne TEXT de MySQL est limitée à 65 535 octets
+  // Le type TEXT de MySQL prend pas plus de 65535 octets
   @IsByteLength(0, 65535, { message: 'La description est trop longue' })
   @IsString({ message: 'La description doit être un texte' })
   @IsNotEmpty({ message: 'La description est obligatoire' })

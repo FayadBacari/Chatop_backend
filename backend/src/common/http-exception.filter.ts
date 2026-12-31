@@ -6,7 +6,7 @@ import {
 } from '@nestjs/common';
 import { Response } from 'express';
 
-// Renvoie toutes les erreurs HTTP sous la forme { message: "..." }
+// Toutes les erreurs sont retournées comme ça : { message: "..." }
 @Catch(HttpException)
 export class HttpExceptionFilter implements ExceptionFilter {
   catch(exception: HttpException, host: ArgumentsHost) {
@@ -16,7 +16,7 @@ export class HttpExceptionFilter implements ExceptionFilter {
 
     let message = exception.message;
 
-    // La validation des DTO renvoie une liste de messages : on prend le premier
+    // La validation donne une liste d'erreurs, on prend juste la première
     if (typeof error === 'object' && 'message' in error) {
       message = Array.isArray(error.message)
         ? String(error.message[0])

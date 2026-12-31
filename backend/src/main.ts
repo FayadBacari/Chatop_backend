@@ -8,14 +8,14 @@ import { HttpExceptionFilter } from './common/http-exception.filter';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
-  // Rend les photos envoyées accessibles par leur adresse
+  // Ici on dit que les photos du dossier uploads on peut les voir avec leur lien
   app.useStaticAssets(join(process.cwd(), 'uploads'), { prefix: '/uploads/' });
   app.setGlobalPrefix('api');
   app.enableCors({ origin: 'http://localhost:5173' });
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
   app.useGlobalFilters(new HttpExceptionFilter());
 
-  // Documentation Swagger, accessible sans token sur /api/docs
+  // Le Swagger, on peut le voir sur /api/docs sans avoir de token
   const config = new DocumentBuilder()
     .setTitle('API ChâTop')
     .setDescription('API du portail de location saisonnière ChâTop')

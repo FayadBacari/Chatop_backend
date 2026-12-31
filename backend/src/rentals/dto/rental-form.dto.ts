@@ -2,7 +2,7 @@ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { CreateRentalDTO } from './create-rental.dto';
 import { UpdateRentalDTO } from './update-rental.dto';
 
-// Ces classes décrivent les formulaires pour Swagger (champs + photo)
+// Ces classes servent pour que Swagger affiche les champs et la photo
 export class CreateRentalFormDTO extends CreateRentalDTO {
   @ApiProperty({ type: 'string', format: 'binary' })
   picture!: unknown;

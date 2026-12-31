@@ -6,7 +6,7 @@ import {
   MinLength,
 } from 'class-validator';
 
-// Données reçues pour créer un compte
+// Ce qu'on reçoit pour créer un compte
 export class RegisterDTO {
   @MaxLength(255, { message: 'Le nom est trop long' })
   @IsString({ message: 'Le nom doit être un texte' })

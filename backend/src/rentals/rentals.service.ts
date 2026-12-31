@@ -11,7 +11,7 @@ import { RentalDTO } from './dto/rental.dto';
 import { UpdateRentalDTO } from './dto/update-rental.dto';
 import { savePicture } from './picture';
 
-// USERS correspond au propriétaire (owner_id) : on ne prend que l'id et le nom
+// USERS c'est le propriétaire de la location, on prend juste son id et son nom
 const withOwner = {
   USERS: { select: { id: true, name: true } },
 } satisfies Prisma.RENTALSInclude;
@@ -78,7 +78,7 @@ export class RentalsService {
 
     const picture = file ? await savePicture(file) : undefined;
 
-    // Prisma ignore les champs qui valent undefined
+    // Si un champ est undefined, Prisma il le modifie pas
     await this.prisma.rENTALS.update({
       where: { id },
       data: {

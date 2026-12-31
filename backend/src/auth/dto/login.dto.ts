@@ -1,6 +1,6 @@
 import { IsEmail, IsNotEmpty, IsString } from 'class-validator';
 
-// Données reçues pour se connecter
+// Ce qu'on reçoit pour se connecter
 export class LoginDTO {
   @IsEmail({}, { message: "L'email n'est pas valide" })
   email!: string;

@@ -1,15 +1,15 @@
 # ChâTop - Back-end
 
-API REST du portail de location saisonnière ChâTop, réalisée avec NestJS 11, Prisma et MySQL.
+C'est l'API du projet ChâTop (locations saisonnières). Elle est faite avec NestJS, Prisma et MySQL.
 
-## Prérequis
+## Ce qu'il faut avoir
 
-- Node.js 22 LTS ou supérieur
-- MySQL 8.0+ (ou MariaDB 10.5+)
+- Node.js 22 ou plus
+- MySQL 8 ou plus
 
 ## Installation
 
-Toutes les commandes se lancent depuis le dossier `backend/`.
+Toutes les commandes sont à faire dans le dossier `backend`.
 
 ### 1. Installer les dépendances
 
@@ -23,95 +23,80 @@ npm install
 mysql -u root -p < ../ressources/sql/schema.sql
 ```
 
-Le script crée la base `chatop_db` et les tables `USERS`, `RENTALS` et `MESSAGES`.
+Ça crée la base `chatop_db` avec les tables `USERS`, `RENTALS` et `MESSAGES`.
 
-### 3. Configurer les variables d'environnement
+### 3. Créer le fichier .env
 
-Créer un fichier `backend/.env` (il n'est pas versionné) :
+Il faut créer un fichier `.env` dans `backend` (il n'est pas sur GitHub) :
 
 ```env
 DATABASE_URL="mysql://UTILISATEUR:MOT_DE_PASSE@localhost:3306/chatop_db"
-JWT_SECRET="une-longue-chaine-aleatoire"
+JWT_SECRET="mettre_une_longue_phrase_secrete"
 ```
 
-| Variable | Obligatoire | Rôle | Valeur par défaut |
-|---|---|---|---|
-| `DATABASE_URL` | oui | Connexion à MySQL | |
-| `JWT_SECRET` | oui | Signature des tokens | |
-| `PORT` | non | Port de l'API | `3001` |
-| `APP_URL` | non | Début de l'adresse des photos enregistrées | `http://localhost:3001` |
+Remplace `UTILISATEUR` et `MOT_DE_PASSE` par ceux de ton MySQL.
 
-Si vous changez `PORT`, adaptez aussi `APP_URL`.
+On peut aussi ajouter (pas obligatoire) :
 
-### 4. Générer le client Prisma
+- `PORT` : le port de l'API (3001 par défaut)
+- `APP_URL` : le début du lien des photos (`http://localhost:3001` par défaut)
+
+### 4. Générer Prisma
 
 ```bash
 npx prisma generate
 ```
 
-## Lancement
+## Lancer le projet
 
 ```bash
 npm run start:dev
 ```
 
-Pour la production :
+L'API est sur http://localhost:3001. Il faut couper Mockoon avant parce qu'il utilise le même port.
 
-```bash
-npm run build
-```
+## Swagger
 
-```bash
-npm run start:prod
-```
+Le Swagger est ici : http://localhost:3001/api/docs
 
-L'API écoute sur http://localhost:3001. Arrêtez Mockoon avant, car il utilise le même port.
+Pour tester une route protégée :
 
-Le front-end se lance depuis `frontend/` avec `npm install` puis `npm run dev`. Seule son adresse, `http://localhost:5173`, est autorisée par CORS.
+1. Faire `register` ou `login`
+2. Copier le token
+3. Cliquer sur **Authorize** et coller le token
 
-## Documentation Swagger
+## Les routes
 
-- Interface : http://localhost:3001/api/docs
-- Fichier OpenAPI : http://localhost:3001/api/docs-json
-
-Pour essayer une route protégée : appeler `POST /api/auth/register` ou `POST /api/auth/login`, copier le token reçu, cliquer sur **Authorize** et le coller.
-
-## Routes
-
-| Méthode | Route | Accès | Rôle |
+| Méthode | Route | Token | À quoi ça sert |
 |---|---|---|---|
-| POST | `/api/auth/register` | public | Créer un compte, renvoie un token |
-| POST | `/api/auth/login` | public | Se connecter, renvoie un token |
-| GET | `/api/auth/me` | token | Utilisateur connecté |
-| GET | `/api/rentals` | token | Liste des locations |
-| GET | `/api/rentals/:id` | token | Détail d'une location |
-| POST | `/api/rentals` | token | Créer une location (`multipart/form-data`) |
-| PUT | `/api/rentals/:id` | token, propriétaire | Modifier une location (`multipart/form-data`) |
-| GET | `/api/user/:id` | token | Un utilisateur |
-| POST | `/api/messages` | token | Envoyer un message au sujet d'une location |
+| POST | `/api/auth/register` | non | Créer un compte |
+| POST | `/api/auth/login` | non | Se connecter |
+| GET | `/api/auth/me` | oui | Voir son profil |
+| GET | `/api/rentals` | oui | Voir les locations |
+| GET | `/api/rentals/:id` | oui | Voir une location |
+| POST | `/api/rentals` | oui | Créer une location avec une photo |
+| PUT | `/api/rentals/:id` | oui | Modifier sa location |
+| GET | `/api/user/:id` | oui | Voir un utilisateur |
+| POST | `/api/messages` | oui | Envoyer un message |
 
-## Architecture
+## Organisation du code
 
 ```
 src/
-├── auth/       # inscription, connexion, JWT, garde globale
-├── rentals/    # locations et envoi des photos
-├── users/      # consultation d'un utilisateur
-├── messages/   # envoi de messages
-├── prisma/     # accès à la base de données
-├── common/     # filtre d'erreurs et réponses partagées
-└── main.ts     # configuration de l'application et Swagger
+├── auth/       # inscription, connexion et JWT
+├── rentals/    # les locations et les photos
+├── users/      # les utilisateurs
+├── messages/   # les messages
+├── prisma/     # la connexion à la base
+├── common/     # la gestion des erreurs
+└── main.ts     # le démarrage et le Swagger
 ```
 
-Chaque module suit le même découpage : le contrôleur reçoit la requête, le service applique les règles et interroge la base avec Prisma, les DTO décrivent et valident les données.
+Dans chaque module : le controller reçoit la requête, le service fait le travail avec Prisma et les DTO vérifient les données.
 
-## Sécurité et règles
+## Sécurité
 
-- Toutes les routes exigent un token, sauf celles marquées `@Public()`. La documentation Swagger est publique.
-- Les tokens expirent au bout de 30 jours.
-- Les mots de passe sont chiffrés avec bcrypt et jamais renvoyés.
-- Les champs non prévus par un DTO sont ignorés.
-- Seul le propriétaire d'une location peut la modifier.
-- L'auteur d'un message est lu dans le token, pas dans le corps de la requête.
-- Photos : JPEG, PNG, WebP ou GIF, 5 Mo maximum. Elles sont enregistrées dans `uploads/` et servies sous `/uploads/`, sans token.
-- Les erreurs HTTP sont renvoyées sous la forme `{ "message": "..." }`.
+- Les mots de passe sont cryptés avec bcrypt
+- Le token dure 30 jours
+- Seul le propriétaire peut modifier sa location
+- Les photos : JPEG, PNG, WebP ou GIF, 5 Mo maximum

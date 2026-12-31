@@ -1,4 +1,4 @@
-// Réponse de confirmation, et forme de toutes les erreurs
+// Sert pour les messages de confirmation et les erreurs
 export class MessageDTO {
   message!: string;
 }
